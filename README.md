@@ -1,6 +1,9 @@
 # pombast
 
 [![Build Status](https://github.com/scijava/pombast/actions/workflows/build.yml/badge.svg)](https://github.com/scijava/pombast/actions/workflows/build.yml)
+[![License](https://img.shields.io/pypi/l/pombast.svg)](https://github.com/scijava/pombast/raw/main/UNLICENSE)
+[![PyPI](https://img.shields.io/pypi/v/pombast.svg)](https://pypi.org/project/pombast)
+[![Python Version](https://img.shields.io/pypi/pyversions/pombast.svg)](https://python.org)
 
 **A toolkit for working with Maven Bill-of-Materials (BOM) POMs.**
 
