@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from typing import TYPE_CHECKING, Any
+from urllib.parse import quote
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
@@ -40,7 +41,8 @@ def _css_safe(s: str) -> str:
 def _nexus_link(g: str, a: str, v: str, nexus_base: str) -> str:
     if not nexus_base:
         return v
-    return f'<a href="{nexus_base}/#nexus-search;gav~{g}~{a}~{v}~~">{v}</a>'
+    query = quote(f"group.raw={g} AND name.raw={a} AND version={v}", safe="")
+    return f'<a href="{nexus_base}/#browse/search/generic={query}">{v}</a>'
 
 
 def _vetted_class(entry: StatusEntry) -> str:
