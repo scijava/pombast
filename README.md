@@ -451,6 +451,32 @@ This is intentionally aggressive: the goal is to test whether the BOM's
 declared versions actually work, not whether the component happens to pull in
 compatible versions through its own resolution logic.
 
+Dependencies the BOM does *not* manage are left alone: Maven resolves them
+for each component separately, from that component's own dependency tree, as
+it normally would. `smelt` does not reuse what `melt` resolved.
+
+---
+
+## Reading the status report
+
+`pombast status` recommends one action per component, in its **Should** column:
+
+- **Cut** — a SNAPSHOT was deployed more than 24 hours after the newest
+  release, meaning the component has unreleased changes. Only components
+  matched by `[status] cuttable` (all, if unset) are eligible.
+- **Bump** — the BOM manages an older version than the newest release.
+
+When `smelt` results are available, the report also suggests a version to
+bump to, skipping any release that needs a newer JVM than `[status]
+runtime-cap` (default 21).
+
+**Vetting** silences a recommendation that a maintainer has reviewed and
+decided against, such as unreleased changes not worth a release, or a
+component pinned to an older major version on purpose. Record a
+`last-vetted` timestamp (`YYYYMMDDhhmmss`) for the component in
+`pombast.toml`. A vetting counts only while it is at least as recent as the
+component's last deployment, so the component asks again once it changes.
+
 ---
 
 ## Caching
